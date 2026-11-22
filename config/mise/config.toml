@@ -50,6 +50,7 @@ tool_update.global_auto = true
 "github:backnotprop/plannotator" = "0.29.0"
 "github:ewhauser/shuck" = "0.2.7"
 "github:microsoft/apm" = "0.35.0"
+"pypi:andreafrancia/trash-cli" = "0.26.9.29"
 
 [dotfiles]
 "~/.apm/apm.yml" = "~/dotfiles/config/apm/apm.yml"

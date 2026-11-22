@@ -23,7 +23,6 @@ alias gcob='git checkout -b'
 alias gbr='git branch'
 alias gd='git diff'
 
-alias rm='rm -Iv'
 alias mv='mv -iv'
 alias cp='cp -iv'
 alias ln='ln -iv'
