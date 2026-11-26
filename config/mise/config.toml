@@ -75,4 +75,19 @@ tool_update.global_auto = true
 "~/dotfiles" = { url = "https://github.com/k-kuroguro/dotfiles", ref = "main" }
 
 [tasks.bootstrap]
+depends = ["bootstrap:apm", "bootstrap:bat"]
+hide = true
+
+[tasks."bootstrap:apm"]
+hide = true
 run = "apm install -g"
+
+[tasks."bootstrap:bat"]
+hide = true
+run = '''
+target="${MISE_TASK_DIR}/../bat/themes/carbonfox.tmTheme"
+if [ ! -f "${target}" ]; then
+   curl -fsSL --create-dirs https://raw.githubusercontent.com/EdenEast/nightfox.nvim/main/extra/carbonfox/carbonfox.tmTheme -o "${target}" || exit 1
+   bat cache --build
+fi
+'''
