@@ -21,7 +21,7 @@ _fzf_comprun() {
    shift
 
    case "${command}" in
-   cd) fzf --preview 'eza -T -L=2 --color=always {}' "$@" ;;
+   cd) fzf --preview 'eza -T -L=2 --color=always --icons=always {}' "$@" ;;
    export | unset) fzf --preview "eval 'echo \$'{}" "$@" ;;
    *) fzf "$@" ;;
    esac

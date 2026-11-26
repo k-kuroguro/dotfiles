@@ -17,7 +17,7 @@ if command -v zoxide > /dev/null 2>&1; then
             ' |
             fzf \
                --no-sort \
-               --preview 'echo {} | awk "{print \$2}" | xargs eza -T -L=2 --color=always'
+               --preview 'echo {} | awk "{print \$2}" | xargs eza -T -L=2 --color=always --icons=always'
       )" && __zoxide_cd "${result#* }"
    }
 
