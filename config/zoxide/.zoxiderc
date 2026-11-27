@@ -1,0 +1,3 @@
+source "${XDG_CONFIG_HOME}/fzf/.fzfrc"
+
+export _ZO_FZF_OPTS="${FZF_DEFAULT_OPTS} --no-sort --no-border --preview-window=right,50%,wrap --preview 'eza -T -L=2 --color=always --icons=always -- {2..}'"

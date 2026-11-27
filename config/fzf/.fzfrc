@@ -1,0 +1,7 @@
+export FZF_DEFAULT_OPTS=$'--height 70% --popup center,80%,border-native --reverse --ansi --bind \'ctrl-s:preview-half-page-down,ctrl-w:preview-half-page-up,ctrl-/:change-preview-window(80%|hidden|)\' --preview-border line --preview-window 50%,wrap --color=fg:#f2f4f8,bg:#161616,fg+:#f2f4f8,bg+:#2a2a2a,gutter:#353535,hl:#8cb6ff,hl+:#8cb6ff,query:#f2f4f8,disabled:#7b7c7e,ghost:#6e6f70,prompt:#8cb6ff,pointer:#3ddbd9,marker:#3ddbd9,spinner:#8cb6ff,info:#535353,header:#6e6f70,border:#7b7c7e,separator:#535353,scrollbar:#525253,label:#8cb6ff:bold,preview-fg:#f2f4f8,preview-bg:#161616,preview-border:#0c0c0c,preview-scrollbar:#525253,preview-label:#8cb6ff:bold'
+export FZF_DEFAULT_COMMAND='fd --type f --hidden --color always'
+
+# Disable key bindings.
+export FZF_CTRL_R_COMMAND=
+export FZF_CTRL_T_COMMAND=
+export FZF_ALT_C_COMMAND=

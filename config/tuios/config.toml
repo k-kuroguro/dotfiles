@@ -32,6 +32,7 @@ terminal_focus_down = ["ctrl+j"]
 terminal_focus_left = ["ctrl+h"]
 terminal_focus_right = ["ctrl+l"]
 terminal_focus_up = ["ctrl+k"]
+"user:pick-paths-with-yazi" = ["ctrl+t"]
 
 [keybindings.prefix_mode]
 prefix_next_attention = []
@@ -39,6 +40,12 @@ prefix_toggle_tiling = []
 
 [keybindings.window_prefix]
 window_prefix_tiling = []
+
+[[actions]]
+in = "silent"
+label = "Yazi"
+name = "pick-paths-with-yazi"
+run = ["zsh", "-c", "exec tuios-ypick"]
 
 [[keybindings.command]]
 command = "annotate.last"

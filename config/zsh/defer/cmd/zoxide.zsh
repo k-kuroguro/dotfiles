@@ -1,3 +1,5 @@
+source "${XDG_CONFIG_HOME}/zoxide/.zoxiderc"
+
 command -v zoxide &> /dev/null && source <(zoxide init zsh --no-cmd)
 
 if command -v zoxide > /dev/null 2>&1; then
@@ -15,9 +17,7 @@ if command -v zoxide > /dev/null 2>&1; then
                /^(\S+)\s+(.+)$/ or next;
                print unless $seen{$2}++;
             ' |
-            fzf \
-               --no-sort \
-               --preview 'echo {} | awk "{print \$2}" | xargs eza -T -L=2 --color=always --icons=always'
+            FZF_DEFAULT_OPTS="${_ZO_FZF_OPTS}" fzf
       )" && __zoxide_cd "${result#* }"
    }
 

@@ -40,6 +40,7 @@ tool_update.global_auto = true
 "aqua:sharkdp/hyperfine" = "2.0.0"
 "aqua:suzuki-shunsuke/pinact" = "5.0.0"
 "aqua:svenstaro/miniserve" = "0.35.0"
+"aqua:sxyazi/yazi" = "26.9.1"
 "aqua:tamasfe/taplo" = "0.10.0"
 "aqua:tree-sitter/tree-sitter" = "0.27.1"
 "aqua:watchexec/watchexec" = "2.8.0"
@@ -61,6 +62,7 @@ tool_update.global_auto = true
 "~/.config/bat" = "~/dotfiles/config/bat"
 "~/.config/bottom" = "~/dotfiles/config/bottom"
 "~/.config/fd" = "~/dotfiles/config/fd"
+"~/.config/fzf" = "~/dotfiles/config/fzf"
 "~/.config/git" = "~/dotfiles/config/git"
 "~/.config/just" = "~/dotfiles/config/just"
 "~/.config/mise" = "~/dotfiles/config/mise"
@@ -68,6 +70,8 @@ tool_update.global_auto = true
 "~/.config/ruff" = "~/dotfiles/config/ruff"
 "~/.config/rustfmt" = "~/dotfiles/config/rustfmt"
 "~/.config/tuios" = "~/dotfiles/config/tuios"
+"~/.config/yazi" = "~/dotfiles/config/yazi"
+"~/.config/zoxide" = "~/dotfiles/config/zoxide"
 "~/.config/zsh" = "~/dotfiles/config/zsh"
 "~/.zshenv" = "~/dotfiles/config/.zshenv"
 
@@ -75,12 +79,16 @@ tool_update.global_auto = true
 "~/dotfiles" = { url = "https://github.com/k-kuroguro/dotfiles", ref = "main" }
 
 [tasks.bootstrap]
-depends = ["bootstrap:apm", "bootstrap:bat"]
+depends = ["bootstrap:apm", "bootstrap:yazi", "bootstrap:bat"]
 hide = true
 
 [tasks."bootstrap:apm"]
 hide = true
 run = "apm install -g"
+
+[tasks."bootstrap:yazi"]
+hide = true
+run = "ya pkg install"
 
 [tasks."bootstrap:bat"]
 hide = true

@@ -1,0 +1,7 @@
+[plugin]
+deps = []
+
+[[flavor.deps]]
+hash = "258625959c4ed87325f899dfb7def40"
+rev = "807c1a4"
+use = "k-kuroguro/carbonfox"

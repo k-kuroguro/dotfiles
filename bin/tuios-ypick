@@ -1,0 +1,23 @@
+#!/usr/bin/env zsh
+
+setopt PIPE_FAIL
+
+[[ -n "${TUIOS_SESSION}" && -n "${TUIOS_ACTIVE_PANE_ID}" ]] || exit 1
+
+umask 077
+lock_dir="${XDG_RUNTIME_DIR:-${XDG_CACHE_HOME:-${HOME}/.cache}}/tuios-ypick"
+command mkdir -p -- "${lock_dir}" || exit 1
+lock_key=$(printf '%s\0%s' "${TUIOS_SOCKET}" "${TUIOS_SESSION}" | command sha256sum) || exit 1
+exec {lock_fd}>> "${lock_dir}/${lock_key%% *}.lock" || exit 1
+command flock -n -E 75 "${lock_fd}"
+case $? in
+0) ;;
+75) exit 0 ;;
+*) exit 1 ;;
+esac
+
+selected=$(command tuios popup -s "${TUIOS_SESSION}" --cwd "${PWD}" \
+   --name "Yazi" --width 80% --height 80% --capture-stdout -- \
+   zsh -c 'exec ypick --quoted' {lock_fd}>&-) || exit $?
+[[ -n "${selected}" ]] || exit 0
+command tuios send-text -s "${TUIOS_SESSION}" -w "${TUIOS_ACTIVE_PANE_ID}" -- "${selected}" {lock_fd}>&-

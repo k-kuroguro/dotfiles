@@ -1,0 +1,27 @@
+#!/usr/bin/env zsh
+
+quote_paths=0
+if [[ "${1:-}" == --quoted ]]; then
+   quote_paths=1
+   shift
+fi
+
+chooser_file=$(command mktemp) || exit 1
+trap 'command rm -f -- "${chooser_file}"' EXIT
+(
+   yazirc="${YAZI_CONFIG_HOME:-${XDG_CONFIG_HOME}/yazi}/.yazirc"
+   if [[ -f "${yazirc}" ]]; then
+      source "${yazirc}" || exit $?
+   fi
+   command yazi --chooser-file="${chooser_file}" "$@"
+) < /dev/tty > /dev/tty || exit $?
+
+if ((quote_paths)); then
+   selected=$(< "${chooser_file}")
+   [[ -n "${selected}" ]] || exit 0
+   paths=("${(@f)selected}")
+   quoted_paths=("${(@q)paths}")
+   print -r -- "${(j: :)quoted_paths}"
+else
+   command cat -- "${chooser_file}"
+fi
