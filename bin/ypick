@@ -1,27 +1,47 @@
-#!/usr/bin/env zsh
+#!/usr/bin/env bash
 
-quote_paths=0
-if [[ "${1:-}" == --quoted ]]; then
-   quote_paths=1
+# Pick paths with yazi. Prints one path per line, or all on one line shell-quoted with --quoted.
+# Usage: ypick [--quoted] [yazi-args]...
+
+set -euo pipefail
+
+# Run yazi on the tty and write the picked paths to $1.
+run_yazi() (
+   local -r chooser_file="$1"
    shift
-fi
+   local -r yazirc="${YAZI_CONFIG_HOME:-${XDG_CONFIG_HOME:-${HOME}/.config}/yazi}/.yazirc"
 
-chooser_file=$(command mktemp) || exit 1
-trap 'command rm -f -- "${chooser_file}"' EXIT
-(
-   yazirc="${YAZI_CONFIG_HOME:-${XDG_CONFIG_HOME}/yazi}/.yazirc"
    if [[ -f "${yazirc}" ]]; then
-      source "${yazirc}" || exit $?
+      source "${yazirc}"
    fi
-   command yazi --chooser-file="${chooser_file}" "$@"
-) < /dev/tty > /dev/tty || exit $?
+   yazi --chooser-file="${chooser_file}" "$@" < /dev/tty > /dev/tty
+)
 
-if ((quote_paths)); then
-   selected=$(< "${chooser_file}")
-   [[ -n "${selected}" ]] || exit 0
-   paths=("${(@f)selected}")
-   quoted_paths=("${(@q)paths}")
-   print -r -- "${(j: :)quoted_paths}"
-else
-   command cat -- "${chooser_file}"
-fi
+main() {
+   local quote_paths=0
+   if [[ "${1:-}" == '--quoted' ]]; then
+      quote_paths=1
+      shift
+   fi
+
+   local chooser_file line
+   local -a paths
+   chooser_file="$(mktemp)"
+   # Expand the path now: chooser_file is local to main and is gone by the time the EXIT trap runs.
+   trap "rm -f -- $(printf '%q' "${chooser_file}")" EXIT
+
+   run_yazi "${chooser_file}" "$@"
+
+   if ((quote_paths)); then
+      mapfile -t paths < "${chooser_file}"
+      if ((${#paths[@]} == 0)); then
+         return 0
+      fi
+      printf -v line '%q ' "${paths[@]}"
+      printf '%s\n' "${line% }"
+   else
+      cat -- "${chooser_file}"
+   fi
+}
+
+main "$@"

@@ -1,23 +1,42 @@
-#!/usr/bin/env zsh
+#!/usr/bin/env bash
 
-setopt PIPE_FAIL
+# Open ypick in a TUIOS popup and type the picked paths into the active pane.
+# Does nothing if a picker is already open in this session.
+# Usage: tuios-ypick
 
-[[ -n "${TUIOS_SESSION}" && -n "${TUIOS_ACTIVE_PANE_ID}" ]] || exit 1
+set -euo pipefail
 
-umask 077
-lock_dir="${XDG_RUNTIME_DIR:-${XDG_CACHE_HOME:-${HOME}/.cache}}/tuios-ypick"
-command mkdir -p -- "${lock_dir}" || exit 1
-lock_key=$(printf '%s\0%s' "${TUIOS_SOCKET}" "${TUIOS_SESSION}" | command sha256sum) || exit 1
-exec {lock_fd}>> "${lock_dir}/${lock_key%% *}.lock" || exit 1
-command flock -n -E 75 "${lock_fd}"
-case $? in
-0) ;;
-75) exit 0 ;;
-*) exit 1 ;;
-esac
+main() {
+   if [[ -z "${TUIOS_SESSION:-}" || -z "${TUIOS_ACTIVE_PANE_ID:-}" ]]; then
+      return 1
+   fi
 
-selected=$(command tuios popup -s "${TUIOS_SESSION}" --cwd "${PWD}" \
-   --name "Yazi" --width 80% --height 80% --capture-stdout -- \
-   zsh -c 'exec ypick --quoted' {lock_fd}>&-) || exit $?
-[[ -n "${selected}" ]] || exit 0
-command tuios send-text -s "${TUIOS_SESSION}" -w "${TUIOS_ACTIVE_PANE_ID}" -- "${selected}" {lock_fd}>&-
+   umask 077
+   local -r lock_dir="${XDG_RUNTIME_DIR:-${XDG_CACHE_HOME:-${HOME}/.cache}}/tuios-ypick"
+   local lock_key lock_fd selected
+   local rc=0
+
+   mkdir -p -- "${lock_dir}"
+   lock_key="$(printf '%s\0%s' "${TUIOS_SOCKET:-}" "${TUIOS_SESSION}" | sha256sum)"
+   exec {lock_fd}>> "${lock_dir}/${lock_key%% *}.lock"
+   flock -n -E 75 "${lock_fd}" || rc=$?
+   case "${rc}" in
+   0) ;;
+   75) return 0 ;;
+   *) return 1 ;;
+   esac
+
+   selected="$(
+      exec {lock_fd}>&- # Keep the lock out of the popup.
+      tuios popup -s "${TUIOS_SESSION}" --cwd "${PWD}" \
+         --name "Yazi" --width 80% --height 80% --capture-stdout -- \
+         zsh -c 'exec ypick --quoted'
+   )"
+   if [[ -z "${selected}" ]]; then
+      return 0
+   fi
+
+   tuios send-text -s "${TUIOS_SESSION}" -w "${TUIOS_ACTIVE_PANE_ID}" -- "${selected}" {lock_fd}>&-
+}
+
+main "$@"

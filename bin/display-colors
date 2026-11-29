@@ -1,20 +1,24 @@
 #!/usr/bin/env bash
 
-# Print 256-color palette with background and foreground samples.
+# Print all 256 colors as background and foreground samples.
+# Usage: display-colors
 
-FG=$'\e[38;5;'
-BG=$'\e[48;5;'
-RS=$'\e[0m'
+set -euo pipefail
+
+readonly FG=$'\e[38;5;'
+readonly BG=$'\e[48;5;'
+readonly RS=$'\e[0m'
 
 color() {
-   local code="$1"
+   local -r code="$1"
    local number
-   number="$(printf '%3d' "$code")"
+   number="$(printf '%3d' "${code}")"
 
    printf '%s%sm%s%s%s%sm%s%s ' "${BG}" "${code}" "${number}" "${RS}" "${FG}" "${code}" "${number}" "${RS}"
 }
 
 main() {
+   local n
    for n in {0..255}; do
       color "${n}"
       if (((n + 1) % 16 == 0)); then
