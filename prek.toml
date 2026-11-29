@@ -44,3 +44,11 @@ id = "yamlfmt"
 language = "system"
 name = "yamlfmt"
 types = ["yaml"]
+
+[[repos.hooks]]
+entry = "scripts/check-ripwire-version.sh"
+files = '^config/(mise/config\.toml|apm/apm\.yml)$'
+id = "ripwire-version"
+language = "system"
+name = "ripwire-version"
+pass_filenames = false

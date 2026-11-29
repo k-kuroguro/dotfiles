@@ -4,4 +4,20 @@ targets:
   - claude
   - codex
 dependencies:
-  apm: []
+  apm:
+    - redhat-et/ripwire/skills/ripwire-before-you-build#v0.6.10
+    - redhat-et/ripwire/skills/ripwire-change-check#v0.6.10
+    - redhat-et/ripwire/skills/ripwire-find-bug#v0.6.10
+    - redhat-et/ripwire/skills/ripwire-fresh-eyes#v0.6.10
+    - redhat-et/ripwire/skills/ripwire-graph-query#v0.6.10
+    - redhat-et/ripwire/skills/ripwire-handoff#v0.6.10
+    - redhat-et/ripwire/skills/ripwire-layers#v0.6.10
+    - redhat-et/ripwire/skills/ripwire-mcp#v0.6.10
+    - redhat-et/ripwire/skills/ripwire-navigate#v0.6.10
+    - redhat-et/ripwire/skills/ripwire-orient#v0.6.10
+    - redhat-et/ripwire/skills/ripwire-perf-target#v0.6.10
+    - redhat-et/ripwire/skills/ripwire-quality-bar#v0.6.10
+    - redhat-et/ripwire/skills/ripwire-reuse-first#v0.6.10
+    - redhat-et/ripwire/skills/ripwire-router#v0.6.10
+    - redhat-et/ripwire/skills/ripwire-security-scan#v0.6.10
+    - redhat-et/ripwire/skills/ripwire-write-tests#v0.6.10
