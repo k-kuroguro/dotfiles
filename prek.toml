@@ -52,3 +52,11 @@ id = "ripwire-version"
 language = "system"
 name = "ripwire-version"
 pass_filenames = false
+
+[[repos.hooks]]
+entry = "scripts/check-plannotator-version.sh"
+files = '^config/(mise/config\.toml|apm/apm\.yml)$'
+id = "plannotator-version"
+language = "system"
+name = "plannotator-version"
+pass_filenames = false

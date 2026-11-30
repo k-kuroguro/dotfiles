@@ -54,6 +54,12 @@ tool_update.global_auto = true
 "pypi:andreafrancia/trash-cli" = "0.26.9.29"
 rust = { version = "1.100.0", profile = "default" }
 
+[env]
+CLAUDE_CONFIG_DIR = "${XDG_CONFIG_HOME}/claude"
+PLANNOTATOR_DATA_DIR = "${XDG_DATA_HOME}/plannotator"
+PLANNOTATOR_INBOX_TAILSCALE = 1
+PLANNOTATOR_TAILSCALE = 1
+
 [dotfiles]
 "~/.apm/apm.yml" = "~/dotfiles/config/apm/apm.yml"
 "~/.cargo/config.toml" = "~/dotfiles/config/cargo/config.toml"
@@ -62,6 +68,10 @@ rust = { version = "1.100.0", profile = "default" }
 "~/.config/atuin" = "~/dotfiles/config/atuin"
 "~/.config/bat" = "~/dotfiles/config/bat"
 "~/.config/bottom" = "~/dotfiles/config/bottom"
+"~/.config/claude/CLAUDE.md" = "~/dotfiles/config/claude/CLAUDE.md"
+"~/.config/claude/instructions" = "~/dotfiles/config/claude/instructions"
+"~/.config/claude/rules" = "~/dotfiles/config/claude/rules"
+"~/.config/claude/settings.json" = "~/dotfiles/config/claude/settings.json"
 "~/.config/fd" = "~/dotfiles/config/fd"
 "~/.config/fzf" = "~/dotfiles/config/fzf"
 "~/.config/git" = "~/dotfiles/config/git"

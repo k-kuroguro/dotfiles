@@ -21,3 +21,23 @@ dependencies:
     - redhat-et/ripwire/skills/ripwire-router#v0.6.10
     - redhat-et/ripwire/skills/ripwire-security-scan#v0.6.10
     - redhat-et/ripwire/skills/ripwire-write-tests#v0.6.10
+    - git: backnotprop/plannotator
+      path: apps/skills/claude/plannotator-review
+      ref: v0.29.1
+      targets: [claude]
+    - git: backnotprop/plannotator
+      path: apps/skills/claude/plannotator-annotate
+      ref: v0.29.1
+      targets: [claude]
+    - git: backnotprop/plannotator
+      path: apps/skills/claude/plannotator-last
+      ref: v0.29.1
+      targets: [claude]
+    - git: backnotprop/plannotator
+      path: apps/skills/claude/plannotator-inbox
+      ref: v0.29.1
+      targets: [claude]
+    - git: backnotprop/plannotator
+      path: apps/skills/core/plannotator
+      ref: v0.29.1
+      targets: [claude]
