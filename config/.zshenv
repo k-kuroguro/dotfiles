@@ -16,6 +16,7 @@ export skip_global_compinit=1 # Skip system-wide compinit in `/etc/zshrc`.
 
 typeset -U path PATH
 path=(
+   "${HOME}/.local/lib/kache/shims"(N-/)
    "${HOME}/.local/share/mise/shims"(N-/)
    "${HOME}/bin"(N-/)
    "${HOME}/.local/bin"(N-/)

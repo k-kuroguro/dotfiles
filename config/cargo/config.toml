@@ -1,4 +1,14 @@
 #: schema https://www.schemastore.org/cargo-config.json
 
 [target.'cfg(target_os = "linux")']
+runner = "kache test-runner"
 rustflags = ["-C", "link-arg=-fuse-ld=mold"]
+
+[build]
+rustc-wrapper = "kache"
+rustdoc = ".local/lib/kache/shims/rustdoc" # Relative to the parent of ~/.cargo
+
+[env]
+CC_KNOWN_WRAPPER_CUSTOM = "kache"
+HOST_CC = "kache cc"
+HOST_CXX = "kache c++"
