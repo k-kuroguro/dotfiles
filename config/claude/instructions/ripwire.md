@@ -1,4 +1,5 @@
-## ripwire — deterministic codebase maps (on PATH as `ripwire`)
+# ripwire — deterministic codebase maps (on PATH as `ripwire`)
+
 Reach for it BEFORE blind grep + whole-file reads. First call ~1s cold; after that warm, ~0.1s.
 - Orient on a task: `ripwire <dir> --for="<task in words>"` — ranked, quality-annotated signatures. Paste symbol/file names from the issue verbatim; named mentions get anchored.
 - One task: `--pack-task="<task>" --legend=compact`; before parallel agents: `--plan-lanes=N --task="<goal>"`, then read `lanes[].execution`.

@@ -1,4 +1,4 @@
-## Code review requests
+# Code review requests
 
 When the person says they want to review code changes ("レビューする", "レビューしたい", etc.) without naming another method, the person is the reviewer. Prepare a guided review that helps them read the change, and send it to the Plannotator Inbox:
 

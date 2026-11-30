@@ -1,4 +1,4 @@
-## Plannotator Inbox
+# Plannotator Inbox
 
 The person keeps a Plannotator Inbox on this computer: a window where they read what agents send and answer when they can.
 If you have a `plannotator_inbox` tool or a `plannotator-inbox` MCP server, use its `send_message` to ask a decision only they can make (as a `:::question` block) or to hand over finished long work (a short summary with its pictures in place, `![alt](path)` in the body, and the files to read in `attachments`). Then keep working.
