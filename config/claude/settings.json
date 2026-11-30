@@ -1,5 +1,19 @@
 {
    "$schema": "https://www.schemastore.org/claude-code-settings.json",
+   "permissions": {
+      "deny": [
+         "Bash(sudo:*)",
+         "Bash(rm:*)",
+         "Bash(git push:*)",
+         "Read(.env*)",
+         "Read(*.pem)",
+         "Read(id_rsa)",
+         "Read(id_ed25519)",
+         "Read(**/*.key)",
+         "Read(**/*key.pem)"
+      ],
+      "defaultMode": "auto"
+   },
    "hooks": {
       "SessionStart": [
          {
