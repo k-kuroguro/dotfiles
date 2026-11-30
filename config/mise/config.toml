@@ -55,6 +55,8 @@ tool_update.global_auto = true
 rust = { version = "1.100.0", profile = "default" }
 
 [env]
+ATUIN_CONFIG_DIR = "${XDG_CONFIG_HOME}/atuin"
+ATUIN_HOME = "${XDG_DATA_HOME}/atuin"
 CLAUDE_CONFIG_DIR = "${XDG_CONFIG_HOME}/claude"
 PLANNOTATOR_DATA_DIR = "${XDG_DATA_HOME}/plannotator"
 PLANNOTATOR_INBOX_TAILSCALE = 1
