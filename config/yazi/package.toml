@@ -3,5 +3,5 @@ deps = []
 
 [[flavor.deps]]
 hash = "258625959c4ed87325f899dfb7def40"
-rev = "807c1a4"
+rev = "92daa3c"
 use = "k-kuroguro/carbonfox"
