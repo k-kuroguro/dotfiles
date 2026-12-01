@@ -1,5 +1,19 @@
-[mgr]
-prepend_keymap = [{ on = "<Esc>", run = "close", desc = "Close the current tab, or quit if it's last" }]
+[[mgr.prepend_keymap]]
+desc = "Close the current tab, or quit if it's last"
+on = "<Esc>"
+run = "close"
 
-[input]
-prepend_keymap = [{ on = "<Esc>", run = "close", desc = "Cancel input" }]
+[[mgr.prepend_keymap]]
+desc = "Go to git repo root"
+on = ["g", "r"]
+run = 'shell -- ya emit cd "$(git rev-parse --show-toplevel)"'
+
+[[mgr.prepend_keymap]]
+desc = "Go to ghq github root"
+on = ["g", "q"]
+run = 'shell -- ya emit cd "$(ghq root)/github.com"'
+
+[[input.prepend_keymap]]
+desc = "Cancel input"
+on = "<Esc>"
+run = "close"
