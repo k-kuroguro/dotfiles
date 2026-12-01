@@ -207,6 +207,11 @@
          }
       ]
    },
+   "statusLine": {
+      "type": "command",
+      "command": "deno run -A \"$(mise where github:k-kuroguro/ccstatusline)/ccstatusline.js\"",
+      "padding": 0
+   },
    "enabledPlugins": {
       "plannotator@plannotator": true
    },

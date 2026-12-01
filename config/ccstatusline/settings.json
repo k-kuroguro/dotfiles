@@ -1,0 +1,315 @@
+{
+   "version": 4,
+   "lines": [
+      [
+         {
+            "id": "model",
+            "type": "model",
+            "color": "cyan",
+            "bold": true,
+            "rawValue": true
+         },
+         {
+            "id": "effort",
+            "type": "thinking-effort",
+            "color": "blue",
+            "rawValue": true
+         },
+         {
+            "id": "sep-git",
+            "type": "separator",
+            "color": "brightBlack",
+            "character": "| "
+         },
+         {
+            "id": "git-branch",
+            "type": "git-branch",
+            "color": "magenta",
+            "rawValue": false,
+            "metadata": {
+               "hide": "no-git"
+            }
+         },
+         {
+            "id": "git-changes",
+            "type": "custom-command",
+            "commandPath": "~/.config/ccstatusline/git-changes.sh",
+            "preserveColors": true
+         },
+         {
+            "id": "flex-pr",
+            "type": "flex-separator"
+         },
+         {
+            "id": "git-pr",
+            "type": "git-review",
+            "color": "green",
+            "rawValue": false,
+            "metadata": {
+               "hide": "no-git,no-data,status",
+               "titleMaxWidth": "50"
+            }
+         }
+      ],
+      [
+         {
+            "id": "ctx-label",
+            "type": "custom-text",
+            "color": "brightBlack",
+            "customText": "ctx"
+         },
+         {
+            "id": "ctx",
+            "type": "context-bar",
+            "color": "blue",
+            "rawValue": true,
+            "metadata": {
+               "display": "line"
+            }
+         },
+         {
+            "id": "sep-tokens",
+            "type": "separator",
+            "color": "brightBlack",
+            "character": "| "
+         },
+         {
+            "id": "tokens-in-label",
+            "type": "custom-text",
+            "color": "brightBlack",
+            "customText": "in"
+         },
+         {
+            "id": "tokens-in",
+            "type": "tokens-input",
+            "color": "white",
+            "rawValue": true
+         },
+         {
+            "id": "tokens-out-label",
+            "type": "custom-text",
+            "color": "brightBlack",
+            "customText": "out"
+         },
+         {
+            "id": "tokens-out",
+            "type": "tokens-output",
+            "color": "white",
+            "rawValue": true
+         },
+         {
+            "id": "flex-5h",
+            "type": "flex-separator"
+         },
+         {
+            "id": "5h-label",
+            "type": "custom-text",
+            "color": "brightBlack",
+            "customText": "5h",
+            "merge": true,
+            "metadata": {
+               "hide": "merge-target-hidden"
+            }
+         },
+         {
+            "id": "5h",
+            "type": "session-usage",
+            "color": "cyan",
+            "rawValue": true,
+            "metadata": {
+               "display": "line",
+               "hide": "no-data",
+               "padPercent": "true"
+            }
+         },
+         {
+            "id": "5h-reset-icon",
+            "type": "custom-symbol",
+            "color": "brightBlack",
+            "customSymbol": "↺",
+            "merge": true,
+            "metadata": {
+               "hide": "merge-target-hidden"
+            }
+         },
+         {
+            "id": "5h-reset",
+            "type": "reset-timer",
+            "color": "brightBlack",
+            "rawValue": true,
+            "metadata": {
+               "compact": "true",
+               "hide": "no-data",
+               "padDays": "true"
+            }
+         }
+      ],
+      [
+         {
+            "id": "cache-label",
+            "type": "custom-text",
+            "color": "brightBlack",
+            "customText": "cache",
+            "merge": true,
+            "metadata": {
+               "hide": "merge-target-hidden"
+            }
+         },
+         {
+            "id": "cache-hit-label",
+            "type": "custom-text",
+            "color": "brightBlack",
+            "customText": "hr",
+            "merge": true,
+            "metadata": {
+               "hide": "merge-target-hidden"
+            }
+         },
+         {
+            "id": "cache-hit",
+            "type": "cache-hit-rate",
+            "color": "green",
+            "rawValue": true,
+            "metadata": {
+               "hide": "empty"
+            }
+         },
+         {
+            "id": "cache-read-label",
+            "type": "custom-text",
+            "color": "brightBlack",
+            "customText": "r",
+            "merge": true,
+            "metadata": {
+               "hide": "merge-target-hidden"
+            }
+         },
+         {
+            "id": "cache-read",
+            "type": "cache-read",
+            "color": "white",
+            "rawValue": true,
+            "metadata": {
+               "hide": "empty"
+            }
+         },
+         {
+            "id": "cache-write-label",
+            "type": "custom-text",
+            "color": "brightBlack",
+            "customText": "w",
+            "merge": true,
+            "metadata": {
+               "hide": "merge-target-hidden"
+            }
+         },
+         {
+            "id": "cache-write",
+            "type": "cache-write",
+            "color": "white",
+            "rawValue": true,
+            "metadata": {
+               "hide": "empty"
+            }
+         },
+         {
+            "id": "cache-miss-label",
+            "type": "custom-text",
+            "color": "brightBlack",
+            "customText": "last miss",
+            "merge": true,
+            "metadata": {
+               "hide": "merge-target-hidden"
+            }
+         },
+         {
+            "id": "cache-miss",
+            "type": "last-cache-miss",
+            "color": "red",
+            "rawValue": true
+         },
+         {
+            "id": "cache-timer",
+            "type": "cache-timer",
+            "color": "cyan",
+            "rawValue": true,
+            "metadata": {
+               "symbolHot": "󰈸",
+               "symbolFresh": "●",
+               "symbolDraining": "◑",
+               "symbolUrgent": "◔",
+               "symbolCold": "󰜗",
+               "hide": "empty"
+            }
+         },
+         {
+            "id": "flex-7d",
+            "type": "flex-separator"
+         },
+         {
+            "id": "7d-label",
+            "type": "custom-text",
+            "color": "brightBlack",
+            "customText": "7d",
+            "merge": true,
+            "metadata": {
+               "hide": "merge-target-hidden"
+            }
+         },
+         {
+            "id": "7d",
+            "type": "weekly-usage",
+            "color": "cyan",
+            "rawValue": true,
+            "metadata": {
+               "display": "line",
+               "hide": "no-data",
+               "padPercent": "true"
+            }
+         },
+         {
+            "id": "7d-reset-icon",
+            "type": "custom-symbol",
+            "color": "brightBlack",
+            "customSymbol": "↺",
+            "merge": true,
+            "metadata": {
+               "hide": "merge-target-hidden"
+            }
+         },
+         {
+            "id": "7d-reset",
+            "type": "weekly-reset-timer",
+            "color": "brightBlack",
+            "rawValue": true,
+            "metadata": {
+               "compact": "true",
+               "hide": "no-data",
+               "padDays": "true"
+            }
+         }
+      ]
+   ],
+   "colorLevel": 2,
+   "defaultPadding": " ",
+   "defaultPaddingSide": "right",
+   "inheritSeparatorColors": false,
+   "globalBold": false,
+   "gitCacheTtlSeconds": 5,
+   "terminalWidthCacheTtlSeconds": 5,
+   "customCommandCacheTtlSeconds": 0,
+   "minimalistMode": false,
+   "powerline": {
+      "enabled": false,
+      "separators": [
+         ""
+      ],
+      "separatorInvertBackground": [
+         false
+      ],
+      "startCaps": [],
+      "endCaps": [],
+      "autoAlign": false,
+      "continueThemeAcrossLines": false
+   }
+}
