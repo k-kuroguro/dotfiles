@@ -23,7 +23,7 @@ __prompt_command_timer_precmd() {
 add-zsh-hook preexec __prompt_command_timer_preexec
 add-zsh-hook precmd __prompt_command_timer_precmd
 
-ZSH_THEME_GIT_PROMPT_PREFIX=$' [ '
+ZSH_THEME_GIT_PROMPT_PREFIX=$' [⎇ '
 ZSH_THEME_GIT_PROMPT_SUFFIX=']'
 ZSH_THEME_GIT_PROMPT_DETACHED="%{$fg[cyan]%}:"
 ZSH_THEME_GIT_PROMPT_BRANCH="%{$fg[magenta]%}"

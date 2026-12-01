@@ -3,7 +3,7 @@ local init = require("heirline-components.core.init")
 
 local git_branch = {
    condition = function() return vim.g.is_in_git_repo and vim.g.gitsigns_head end,
-   provider = function(self) return " " .. vim.g.gitsigns_head .. " " end,
+   provider = function(self) return "⎇ " .. vim.g.gitsigns_head .. " " end,
    init = init.update_events({
       { "User", pattern = "GitSignsUpdate" },
       "DirChanged",
