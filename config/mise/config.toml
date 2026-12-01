@@ -57,6 +57,11 @@ tool_update.global_auto = true
 rust = { version = "1.100.0", profile = "default" }
 
 [env]
+XDG_CACHE_HOME = "{{ get_env(name='XDG_CACHE_HOME', default=env.HOME ~ '/.cache') }}"
+XDG_CONFIG_HOME = "{{ get_env(name='XDG_CONFIG_HOME', default=env.HOME ~ '/.config') }}"
+XDG_DATA_HOME = "{{ get_env(name='XDG_DATA_HOME', default=env.HOME ~ '/.local/share') }}"
+XDG_STATE_HOME = "{{ get_env(name='XDG_STATE_HOME', default=env.HOME ~ '/.local/state') }}"
+
 ATUIN_CONFIG_DIR = "${XDG_CONFIG_HOME}/atuin"
 ATUIN_HOME = "${XDG_DATA_HOME}/atuin"
 CLAUDE_CONFIG_DIR = "${XDG_CONFIG_HOME}/claude"
