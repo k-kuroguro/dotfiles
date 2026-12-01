@@ -213,13 +213,20 @@
       "padding": 0
    },
    "enabledPlugins": {
-      "plannotator@plannotator": true
+      "plannotator@plannotator": true,
+      "worktrunk@worktrunk": true
    },
    "extraKnownMarketplaces": {
       "plannotator": {
          "source": {
             "source": "github",
             "repo": "backnotprop/plannotator"
+         }
+      },
+      "worktrunk": {
+         "source": {
+            "source": "github",
+            "repo": "max-sixty/worktrunk"
          }
       }
    }
