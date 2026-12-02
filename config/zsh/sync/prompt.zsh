@@ -142,13 +142,17 @@ __prompt() {
 
 PROMPT='$(__prompt)'
 
-async_stop_worker __prompt_worker 2> /dev/null
-async_start_worker __prompt_worker
-async_unregister_callback __prompt_worker 2> /dev/null
-async_register_callback __prompt_worker __prompt_callback
+__prompt_start_worker() {
+   async_stop_worker __prompt_worker 2> /dev/null
+   async_start_worker __prompt_worker || return
+   async_register_callback __prompt_worker __prompt_callback
+}
+
+__prompt_start_worker
 
 __prompt_pre_cmd() {
-   async_flush_jobs __prompt_worker
+   # Flushing fails when the worker has died, so restart it.
+   async_flush_jobs __prompt_worker || __prompt_start_worker || return
 
    __prompt_rust=''
    async_job __prompt_worker __prompt_rust_job "${PWD}"
