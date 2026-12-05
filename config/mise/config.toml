@@ -79,6 +79,7 @@ PLANNOTATOR_TAILSCALE = 1
 "~/.config/bottom" = "~/dotfiles/config/bottom"
 "~/.config/ccstatusline" = "~/dotfiles/config/ccstatusline"
 "~/.config/claude/CLAUDE.md" = "~/dotfiles/config/claude/CLAUDE.md"
+"~/.config/claude/commands" = "~/dotfiles/config/claude/commands"
 "~/.config/claude/instructions" = "~/dotfiles/config/claude/instructions"
 "~/.config/claude/rules" = "~/dotfiles/config/claude/rules"
 "~/.config/claude/settings.json" = "~/dotfiles/config/claude/settings.json"
