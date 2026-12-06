@@ -26,6 +26,7 @@
    co = checkout
    cob = checkout -b
    br = branch
+   aicommit = "!f() { msg=$(claude -p \"/commit-msg $*\") || return 1; case \"${msg}\" in ''|ERROR:*) echo \"${msg:-ERROR: empty commit message}\" >&2; return 1;; esac; git commit -e -m \"${msg}\"; }; f"
 
 [include]
    path = ~/.gitconfig.local
