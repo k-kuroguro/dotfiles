@@ -21,6 +21,7 @@ dependencies:
     - redhat-et/ripwire/skills/ripwire-router#v0.6.10
     - redhat-et/ripwire/skills/ripwire-security-scan#v0.6.10
     - redhat-et/ripwire/skills/ripwire-write-tests#v0.6.10
+    - cursor/plugins/pstack/skills/unslop#dc596cc050ee187d0a3d67360e764e4c8238f543
     - git: backnotprop/plannotator
       path: apps/skills/claude/plannotator-review
       ref: v0.29.1

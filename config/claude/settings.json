@@ -214,8 +214,7 @@
    },
    "enabledPlugins": {
       "plannotator@plannotator": true,
-      "worktrunk@worktrunk": true,
-      "humanizer@humanizer": true
+      "worktrunk@worktrunk": true
    },
    "extraKnownMarketplaces": {
       "plannotator": {
@@ -228,12 +227,6 @@
          "source": {
             "source": "github",
             "repo": "max-sixty/worktrunk"
-         }
-      },
-      "humanizer": {
-         "source": {
-            "source": "github",
-            "repo": "blader/humanizer"
          }
       }
    }
