@@ -4,7 +4,10 @@ local ELLIPSIS = "…"
 
 local function width(s) return vim.fn.strdisplaywidth(s) end
 
-local function apply_tilde(path) return vim.fn.fnamemodify(path, ":~") end
+local function apply_tilde(path)
+   if path:sub(1, 1) ~= "/" then return path end
+   return vim.fn.fnamemodify(path, ":~")
+end
 
 local function split_components(path)
    local prefix, rest = "", path
