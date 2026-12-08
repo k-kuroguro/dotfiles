@@ -81,5 +81,10 @@ vim.api.nvim_create_autocmd({ "VimEnter", "DirChanged" }, {
       })
 
       vim.g.is_in_git_repo = vim.v.shell_error == 0
+
+      -- The statusline uses this name only when gitsigns_head is empty, as in a repository with no commits.
+      -- Unlike gitsigns_head, it updates only on startup and cwd change, and is nil on a detached HEAD.
+      local ref = vim.fn.systemlist({ "git", "-C", vim.fn.getcwd(), "symbolic-ref", "--quiet", "--short", "HEAD" })
+      vim.g.git_symbolic_head = vim.v.shell_error == 0 and ref[1] or nil
    end,
 })
