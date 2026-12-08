@@ -1,5 +1,3 @@
-local last_source = "filesystem"
-
 return {
    {
       "nvim-neo-tree/neo-tree.nvim",
@@ -134,7 +132,7 @@ return {
                if vim.bo.filetype == "neo-tree" then
                   vim.cmd("wincmd p")
                else
-                  vim.cmd("Neotree focus filesystem left")
+                  vim.cmd("Neotree focus last left")
                end
             end,
             desc = "Toggle NeoTree Focus",
