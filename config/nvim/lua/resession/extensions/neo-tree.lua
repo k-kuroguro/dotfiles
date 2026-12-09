@@ -17,7 +17,15 @@ end
 
 ---@param source string?
 function M.on_post_load(source)
-   if source then vim.cmd("Neotree " .. source .. " show") end
+   if not source then return end
+
+   vim.cmd("Neotree " .. source .. " show")
+
+   vim.schedule(function()
+      for _, bufnr in ipairs(vim.api.nvim_list_bufs()) do
+         if vim.bo[bufnr].filetype == "neo-tree" then vim.bo[bufnr].buflisted = false end
+      end
+   end)
 end
 
 return M
