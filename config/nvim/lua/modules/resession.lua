@@ -5,6 +5,18 @@ local ignore_filetypes = {
    "fyler_finder",
 }
 
+-- scope.nvim unlists buffers in inactive tabs, so check its cache as well.
+local function is_scoped_buf(bufnr)
+   local ok, core = pcall(require, "scope.core")
+   if not ok then return false end
+
+   for _, bufs in pairs(core.cache) do
+      if vim.tbl_contains(bufs, bufnr) then return true end
+   end
+
+   return false
+end
+
 function M.buf_filter(bufnr)
    local bo = vim.bo[bufnr]
 
@@ -15,7 +27,7 @@ function M.buf_filter(bufnr)
    if bo.buftype ~= "" and bo.buftype ~= "acwrite" then return false end
    if vim.api.nvim_buf_get_name(bufnr) == "" then return false end
 
-   return bo.buflisted
+   return bo.buflisted or is_scoped_buf(bufnr)
 end
 
 function M.should_save_session()

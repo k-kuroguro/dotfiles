@@ -1,9 +1,17 @@
 return {
    "stevearc/resession.nvim",
-   event = { "BufEnter" },
+   lazy = false,
+   dependencies = {
+      {
+         "tiagovla/scope.nvim",
+         lazy = false,
+         config = true,
+      },
+   },
    opts = {
       buf_filter = require("modules.resession").buf_filter,
       extensions = {
+         scope = {},
          ["neo-tree"] = {},
       },
    },
