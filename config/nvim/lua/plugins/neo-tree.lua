@@ -24,6 +24,23 @@ return {
             use_default_mappings = false,
             popup_border_style = "single",
             event_handlers = {
+               {
+                  event = "after_render",
+                  handler = function(state)
+                     if state.current_position ~= "left" then return end
+                     vim.api.nvim_win_call(
+                        state.winid,
+                        function()
+                           vim.api.nvim_tabpage_set_var(
+                              vim.api.nvim_win_get_tabpage(state.winid),
+                              "neo_tree_selector",
+                              require("neo-tree.ui.selector").get()
+                           )
+                        end
+                     )
+                     vim.cmd.redrawtabline()
+                  end,
+               },
                { event = "file_moved", handler = on_move },
                { event = "file_renamed", handler = on_move },
                { event = "neo_tree_buffer_enter", handler = hide_cursor },
@@ -31,7 +48,7 @@ return {
                { event = "neo_tree_popup_buffer_enter", handler = show_cursor },
             },
             source_selector = {
-               winbar = true,
+               winbar = false,
                content_layout = "center",
                separator = "",
                sources = {
@@ -41,6 +58,7 @@ return {
                },
             },
             window = {
+               width = 39, -- Divisible by 3 so the source_selector tabs evenly fill the window.
                mappings = {
                   ["<CR>"] = "open",
                   ["w"] = "open_with_window_picker",

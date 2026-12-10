@@ -54,6 +54,7 @@ return {
 
             NeoTreeNormal = { bg = "palette.bg1" },
             NeoTreeTabActive = { fg = "palette.fg1", bg = "palette.bg1", style = "bold" },
+            NeoTreeTabActiveNC = { fg = "palette.fg1", bg = "palette.bg1" },
             NeoTreeTabInactive = { fg = "palette.fg2", bg = "palette.bg0" },
             NeoTreeFloatBorder = { fg = "palette.bg0", bg = "palette.bg0" },
             NeoTreeFloatTitle = { fg = "palette.bg0", bg = "palette.blue" },

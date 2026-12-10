@@ -15,6 +15,7 @@ vim.opt.clipboard:append({ "unnamed", "unnamedplus" })
 vim.opt.wrap = false
 
 vim.opt.laststatus = 3
+vim.opt.showtabline = 2
 
 vim.opt.number = M.columns.number
 vim.opt.relativenumber = M.columns.relativenumber

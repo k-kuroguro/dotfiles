@@ -23,6 +23,7 @@ return {
          statusline = require("modules.heirline.statusline"),
          winbar = require("modules.heirline.winbar"),
          statuscolumn = require("modules.heirline.statuscolumn"),
+         tabline = require("modules.heirline.tabline"),
       }
    end,
    config = function(_, opts)
@@ -88,6 +89,7 @@ return {
    end,
    init = function()
       vim.o.statusline = " "
+      vim.o.tabline = " "
       vim.opt.statuscolumn = ""
       vim.opt.number = false
       vim.opt.relativenumber = false
