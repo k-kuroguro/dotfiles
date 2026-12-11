@@ -3,6 +3,10 @@ return {
       backdrop = 100,
       size = { width = 0.8, height = 0.8 },
    },
+   checker = {
+      enabled = true,
+      notify = false,
+   },
    install = {
       colorscheme = { "carbonfox" },
    },
