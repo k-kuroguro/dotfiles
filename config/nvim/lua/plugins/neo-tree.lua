@@ -20,6 +20,7 @@ return {
          end
 
          return {
+            sources = { "filesystem", "buffers", "modules.neo-tree.git_changes" },
             hide_root_node = true,
             use_default_mappings = false,
             popup_border_style = "single",
@@ -54,7 +55,7 @@ return {
                sources = {
                   { source = "filesystem", display_name = "Files" },
                   { source = "buffers", display_name = "Buffers" },
-                  { source = "git_status", display_name = "Git" },
+                  { source = "git_changes", display_name = "Git" },
                },
             },
             window = {
@@ -78,8 +79,9 @@ return {
                      desc = "focus_buffers",
                   },
                   ["g"] = {
-                     function() vim.api.nvim_exec("Neotree focus git_status left", true) end,
-                     desc = "focus_git_status",
+                     function() vim.api.nvim_exec("Neotree focus git_changes left", true) end,
+                     desc = "focus_git_changes",
+                     nowait = true, -- Do not wait for longer mappings that start with g.
                   },
                },
             },
@@ -115,10 +117,15 @@ return {
                   },
                },
             },
-            git_status = {
+            git_changes = {
                window = {
                   mappings = {
                      ["g"] = "noop",
+                     ["a"] = "stage",
+                     ["u"] = "unstage",
+                     ["-"] = "toggle_stage",
+                     ["X"] = "discard",
+                     ["d"] = "diff",
                   },
                },
             },
