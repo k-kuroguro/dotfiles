@@ -1,7 +1,7 @@
 local lib = require("heirline-components.all")
 
--- neo-tree buffers can get listed again (e.g. by session restore or scope.nvim), so keep them out of the tabline
--- regardless of 'buflisted'.
+-- Session restore or scope.nvim may relist neo-tree buffers,
+-- so exclude them from the tabline regardless of 'buflisted'.
 do
    local buffer = require("heirline-components.buffer")
    local is_valid = buffer.is_valid
@@ -19,6 +19,27 @@ local function get_neo_tree_win()
       if vim.bo[buf].filetype == "neo-tree" and vim.api.nvim_win_get_config(win).relative == "" then return win end
    end
 end
+
+local function get_diffview_panel_win()
+   for _, win in ipairs(vim.api.nvim_tabpage_list_wins(0)) do
+      if vim.bo[vim.api.nvim_win_get_buf(win)].filetype == "DiffviewFiles" then return win end
+   end
+end
+
+local diffview_title = {
+   condition = function() return get_neo_tree_win() == nil and get_diffview_panel_win() ~= nil end,
+   {
+      provider = function()
+         local win = get_diffview_panel_win()
+         local title = "Source Control"
+         local width = vim.api.nvim_win_get_width(win)
+         local left = math.floor((width - #title) / 2)
+         local hl = win == vim.api.nvim_get_current_win() and "NeoTreeTabActive" or "NeoTreeTabActiveNC"
+         return "%#" .. hl .. "#" .. (" "):rep(left) .. title .. (" "):rep(width - #title - left)
+      end,
+   },
+   { provider = "%#TabLineFill# " },
+}
 
 local source_selector = {
    condition = function() return get_neo_tree_win() ~= nil and vim.t.neo_tree_selector ~= nil end,
@@ -53,6 +74,7 @@ end
 
 return {
    source_selector,
+   diffview_title,
    buffers(),
    lib.component.fill({ hl = { bg = "tabline_bg" } }),
    tabpages,
