@@ -155,6 +155,7 @@ return {
       "madmaxieee/fff-snacks.nvim",
       lazy = false,
       opts = {
+         find_files = {},
          live_grep = { grep_mode = { "fuzzy", "regex", "plain" } },
       },
       keys = {
