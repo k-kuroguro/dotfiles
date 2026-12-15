@@ -1,0 +1,17 @@
+bash:
+  patterns:
+    - match: "sudo"
+      approval: deny
+    - match: "sudo *"
+      approval: deny
+    - match: "rm"
+      approval: deny
+    - match: "rm *"
+      approval: deny
+    - match: "git push"
+      approval: deny
+    - match: "git push *"
+      approval: deny
+tools:
+  approval:
+    eval: prompt

@@ -37,3 +37,18 @@ pretty_ms() {
 
    echo "${human}"
 }
+
+# Install the plugins pinned in config/omp/plugins.json before omp starts.
+# Subcommands that don't load plugins skip the sync.
+# A failed sync doesn't block omp.
+omp() {
+   case "${1:-}" in
+   plugin | completions | config | --version | -v | --help | -h) ;;
+   *)
+      flock "${XDG_STATE_HOME}/omp/plugins.lock" \
+         omp-plugins sync "${DOTFILES_DIR}/config/omp/plugins.json" ||
+         echo "omp-plugins sync failed; starting omp anyway" >&2
+      ;;
+   esac
+   command omp "$@"
+}

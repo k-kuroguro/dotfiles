@@ -1,5 +1,6 @@
 @instructions/rtk.md
 @instructions/ripwire.md
+@instructions/plannotator.md
 
 # Language
 

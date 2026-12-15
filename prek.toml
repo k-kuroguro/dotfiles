@@ -55,8 +55,16 @@ pass_filenames = false
 
 [[repos.hooks]]
 entry = "scripts/check-plannotator-version.sh"
-files = '^config/(mise/config\.toml|apm/apm\.yml)$'
+files = '^config/(mise/config\.toml|omp/plugins\.json)$'
 id = "plannotator-version"
 language = "system"
 name = "plannotator-version"
+pass_filenames = false
+
+[[repos.hooks]]
+entry = "deno test scripts/"
+files = '^scripts/.*\.ts$'
+id = "scripts-test"
+language = "system"
+name = "scripts-test"
 pass_filenames = false

@@ -1,24 +1,23 @@
 ---
 description: Generate a one-line commit message from staged changes and recent history.
-model: haiku
-disable-model-invocation: true
-allowed-tools: Bash(git diff:*), Bash(git log:*)
 argument-hint: "[extra instructions (optional)]"
 ---
 
 ## Context
 
+Run these commands to collect the context. Do not run any other command or modify anything.
+
 - Last 10 commit subjects:
 
-!`git log -n 10 --pretty=format:'%s' 2>/dev/null || echo '(no commits yet)'`
+  `git log -n 10 --pretty=format:'%s' 2>/dev/null || echo '(no commits yet)'`
 
 - Staged changes (stat):
 
-!`git diff --cached --stat`
+  `git diff --cached --stat`
 
 - Staged diff (lock files excluded):
 
-!`git diff --cached --no-color -- . ':(exclude)*.lock' ':(exclude)package-lock.json' ':(exclude)pnpm-lock.yaml'`
+  `git diff --cached --no-color -- . ':(exclude)*.lock' ':(exclude)package-lock.json' ':(exclude)pnpm-lock.yaml'`
 
 ## Task
 
