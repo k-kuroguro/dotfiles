@@ -21,7 +21,6 @@ __ensure_completion_from_url() {
    __ensure_completion "${cmd_name}" "curl -fsSL '${url}'" "${filename}"
 }
 
-__ensure_completion 'codex' 'codex completion zsh' '_codex'
 __ensure_completion 'mise' 'mise completion zsh' '_mise'
 __ensure_completion 'bat' 'bat --completion zsh' '_bat'
 __ensure_completion 'deno' 'deno completions zsh' '_deno'
@@ -37,6 +36,7 @@ __ensure_completion 'uvx' 'uvx --generate-shell-completion zsh' '_uvx'
 __ensure_completion 'watchexec' 'watchexec --completions zsh' '_watchexec'
 __ensure_completion 'yq' 'yq shell-completion zsh' '_yq'
 __ensure_completion 'tuios' 'tuios completion zsh' '_tuios'
+__ensure_completion 'omp' 'omp completions zsh' '_omp'
 __ensure_completion 'prek' 'prek util generate-shell-completion zsh' '_prek'
 __ensure_completion 'betterleaks' 'betterleaks completion zsh' '_betterleaks'
 __ensure_completion 'ast-grep' 'ast-grep completions zsh' '_ast-grep'

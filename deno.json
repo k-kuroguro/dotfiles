@@ -1,0 +1,11 @@
+{
+   "fmt": {
+      "include": [
+         "**/*.ts"
+      ],
+      "indentWidth": 3,
+      "semiColons": true,
+      "singleQuote": true,
+      "lineWidth": 120
+   }
+}

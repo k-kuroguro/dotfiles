@@ -14,7 +14,6 @@ tool_update.global_auto = true
 "aqua:Gaurav-Gosain/tuios" = "0.13.3"
 "aqua:JohnnyMorganz/StyLua" = "2.6.0"
 "aqua:ajeetdsouza/zoxide" = "0.10.0"
-"aqua:anthropics/claude-code" = "2.1.330"
 "aqua:antonmedv/fx" = "40.0.2"
 "aqua:ast-grep/ast-grep" = "0.51.3"
 "aqua:astral-sh/uv" = "0.13.9"
@@ -31,7 +30,6 @@ tool_update.global_auto = true
 "aqua:max-sixty/worktrunk" = "0.81.0"
 "aqua:mikefarah/yq" = "4.54.3"
 "aqua:neovim/neovim" = "0.12.6"
-"aqua:openai/codex" = "0.171.0"
 "aqua:rossmacarthur/sheldon" = "0.8.5"
 "aqua:rtk-ai/rtk" = "1.2.1"
 "aqua:rui314/mold" = "3.0.0"
@@ -47,9 +45,9 @@ tool_update.global_auto = true
 "aqua:x-motemen/ghq" = "1.12.0"
 "core:deno" = "2.9.8"
 "github:AltanS/collie" = "1.29.1"
-"github:backnotprop/plannotator" = "0.29.1"
+"github:backnotprop/plannotator" = "0.29.20"
+"github:can1357/oh-my-pi" = "19.4.5"
 "github:ewhauser/shuck" = "0.2.11"
-"github:k-kuroguro/ccstatusline" = "2.2.34-kuroguro.1"
 "github:kunobi-ninja/kache" = "2.3.0"
 "github:microsoft/apm" = "0.37.0"
 "github:redhat-et/ripwire" = "0.6.10"
@@ -65,12 +63,17 @@ XDG_STATE_HOME = "{{ get_env(name='XDG_STATE_HOME', default=env.HOME ~ '/.local/
 
 ATUIN_CONFIG_DIR = "${XDG_CONFIG_HOME}/atuin"
 ATUIN_HOME = "${XDG_DATA_HOME}/atuin"
-CLAUDE_CONFIG_DIR = "${XDG_CONFIG_HOME}/claude"
+PI_CODING_AGENT_DIR = "${HOME}/.config/omp/agent" # omp's default agent directory. Some tools use this instead of $PI_CONFIG_DIR.
+PI_CONFIG_DIR = ".config/omp" # omp joins PI_CONFIG_DIR under $HOME
+PI_CONFIG_FILES = "${HOME}/dotfiles/config/omp/config.yml" # omp rewrites its own config.yml, so dotfiles settings live in a separate overlay that omp only reads.
+PI_NATIVES_DIR = "${XDG_DATA_HOME}/omp/natives"
 PLANNOTATOR_DATA_DIR = "${XDG_DATA_HOME}/plannotator"
 PLANNOTATOR_INBOX_TAILSCALE = 1
 PLANNOTATOR_TAILSCALE = 1
 
 [dotfiles]
+"~/.agents/AGENTS.md" = "~/dotfiles/config/agents/AGENTS.md"
+"~/.agents/instructions" = "~/dotfiles/config/agents/instructions"
 "~/.apm/apm.yml" = "~/dotfiles/config/apm/apm.yml"
 "~/.cargo/config.toml" = "~/dotfiles/config/cargo/config.toml"
 "~/.clang-format" = "~/dotfiles/config/clang-format/.clang-format"
@@ -78,17 +81,14 @@ PLANNOTATOR_TAILSCALE = 1
 "~/.config/atuin" = "~/dotfiles/config/atuin"
 "~/.config/bat" = "~/dotfiles/config/bat"
 "~/.config/bottom" = "~/dotfiles/config/bottom"
-"~/.config/ccstatusline" = "~/dotfiles/config/ccstatusline"
-"~/.config/claude/CLAUDE.md" = "~/dotfiles/config/claude/CLAUDE.md"
-"~/.config/claude/commands" = "~/dotfiles/config/claude/commands"
-"~/.config/claude/instructions" = "~/dotfiles/config/claude/instructions"
-"~/.config/claude/settings.json" = "~/dotfiles/config/claude/settings.json"
+"~/.config/claude/skills" = { source = "~/.agents/skills", mode = "symlink-each" }
 "~/.config/fd" = "~/dotfiles/config/fd"
 "~/.config/fzf" = "~/dotfiles/config/fzf"
 "~/.config/git" = "~/dotfiles/config/git"
 "~/.config/just" = "~/dotfiles/config/just"
 "~/.config/mise" = "~/dotfiles/config/mise"
 "~/.config/nvim" = "~/dotfiles/config/nvim"
+"~/.config/omp/agent/extensions/commit-msg" = "~/dotfiles/config/omp/extensions/commit-msg"
 "~/.config/ruff" = "~/dotfiles/config/ruff"
 "~/.config/rustfmt" = "~/dotfiles/config/rustfmt"
 "~/.config/tuios" = "~/dotfiles/config/tuios"
@@ -97,11 +97,24 @@ PLANNOTATOR_TAILSCALE = 1
 "~/.config/zsh" = "~/dotfiles/config/zsh"
 "~/.zshenv" = "~/dotfiles/config/.zshenv"
 
+[vars]
+dotfiles_dir = "{{env.HOME}}/dotfiles"
+scripts_dir = "{{vars.dotfiles_dir}}/scripts"
+
 [bootstrap.repos]
 "~/dotfiles" = { url = "https://github.com/k-kuroguro/dotfiles", ref = "main" }
 
 [tasks.bootstrap]
-depends = ["bootstrap:apm", "bootstrap:yazi", "bootstrap:bat"]
+depends = [
+   "bootstrap:apm",
+   "bootstrap:yazi",
+   "bootstrap:bat",
+   "bootstrap:omp",
+   "bootstrap:rtk",
+   "bootstrap:tuios",
+   "bootstrap:worktrunk",
+   "omp:plugins-sync",
+]
 hide = true
 
 [tasks."bootstrap:apm"]
@@ -115,9 +128,48 @@ run = "ya pkg install"
 [tasks."bootstrap:bat"]
 hide = true
 run = '''
-target="${MISE_TASK_DIR}/../bat/themes/carbonfox.tmTheme"
+target="{{vars.dotfiles_dir}}/config/bat/themes/carbonfox.tmTheme"
 if [ ! -f "${target}" ]; then
    curl -fsSL --create-dirs https://raw.githubusercontent.com/EdenEast/nightfox.nvim/main/extra/carbonfox/carbonfox.tmTheme -o "${target}" || exit 1
    bat cache --build
 fi
 '''
+
+[tasks."bootstrap:omp"]
+hide = true
+run = '''
+omp config init-xdg
+"{{vars.scripts_dir}}/link-omp-sessions.sh"
+'''
+
+[tasks."bootstrap:rtk"]
+depends = ["bootstrap:omp"]
+hide = true
+outputs = ["{{env.HOME}}/.config/omp/agent/extensions/rtk.ts"]
+run = "rtk init --global --agent omp --auto-patch"
+sources = ["{{vars.dotfiles_dir}}/config/mise/config.toml"]
+
+[tasks."bootstrap:tuios"]
+depends = ["bootstrap:omp"]
+hide = true
+outputs = ["{{env.HOME}}/.config/omp/agent/extensions/tuios-omp-agent-state.ts"]
+run = "tuios integration install omp"
+sources = ["{{vars.dotfiles_dir}}/config/mise/config.toml"]
+
+[tasks."bootstrap:worktrunk"]
+depends = ["bootstrap:omp"]
+hide = true
+outputs = ["{{env.HOME}}/.config/omp/agent/hooks/pre/worktrunk.ts"]
+run = "wt config plugins omp install --yes"
+sources = ["{{vars.dotfiles_dir}}/config/mise/config.toml"]
+
+[tasks."omp:plugins-build"]
+description = "Compile scripts/omp-plugins.ts to ~/.local/bin/omp-plugins"
+outputs = ["{{env.HOME}}/.local/bin/omp-plugins"]
+run = 'deno compile -q --allow-read --allow-env --allow-run=omp -o "{{env.HOME}}/.local/bin/omp-plugins" "{{vars.scripts_dir}}/omp-plugins.ts"'
+sources = ["{{vars.scripts_dir}}/omp-plugins.ts"]
+
+[tasks."omp:plugins-sync"]
+depends = ["bootstrap:omp", "omp:plugins-build"]
+description = "Install the omp plugins pinned in config/omp/plugins.json"
+run = 'omp-plugins sync "{{vars.dotfiles_dir}}/config/omp/plugins.json"'

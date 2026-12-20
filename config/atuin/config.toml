@@ -25,3 +25,4 @@ capture = true
 [threads.resume]
 claude = "tuios-thread-open {id} claude --resume {id}"
 codex = "tuios-thread-open {id} codex resume {id}"
+omp = "tuios-thread-open {id} omp --resume {id}"

@@ -37,3 +37,15 @@ pretty_ms() {
 
    echo "${human}"
 }
+
+omp() {
+   case "${1:-}" in
+   plugin | completions | config | --version | -v | --help | -h) ;;
+   *)
+      flock "${XDG_STATE_HOME}/omp/plugins.lock" \
+         omp-plugins sync "${DOTFILES_DIR}/config/omp/plugins.json" ||
+         echo "omp-plugins sync failed; starting omp anyway" >&2
+      ;;
+   esac
+   command omp "$@"
+}

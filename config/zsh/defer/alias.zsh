@@ -80,8 +80,6 @@ alias htop='btm'
 alias j='just'
 alias jg='just -g'
 
-alias codex='GITHUB_TOKEN="$(gh auth token)" codex'
-
 alias -s py='uv run'
 alias -s json='fx'
 
